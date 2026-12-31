@@ -49,6 +49,9 @@
   .display {
     @apply text-[clamp(2.25rem,7.1vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.048em];
   }
+  .hero-name {
+    @apply text-[clamp(3rem,16.5vw,8rem)] font-semibold leading-[0.95] tracking-[-0.055em] lg:shrink-0 lg:text-[clamp(5.25rem,9vw,7.5rem)];
+  }
   .page-title {
     @apply text-[clamp(2.5rem,6vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.042em];
   }
@@ -77,6 +80,22 @@
 }
 .rise {
   animation: rise 0.7s var(--ease-soft) backwards;
+}
+
+/* each line of the name slides up from behind its own edge */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.04em;
+}
+.line-up {
+  display: block;
+  animation: line-up 0.9s var(--ease-soft) backwards;
+}
+@keyframes line-up {
+  from {
+    transform: translateY(110%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

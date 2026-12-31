@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { CursorPill } from "@/components/cursor-pill";
 import SpotlightCard from "@/components/spotlight-card";
 import { ProjectVisual } from "@/components/project-visual";
 import type { Project } from "@/data/portfolio";
@@ -17,9 +18,15 @@ export function ProjectCard({
 }) {
   return (
     <article className="group relative">
-      <SpotlightCard theme="light" spotlightColor="#2f5cf2" intensity={0.3} spotlightSize={220} borderGlow={0.5} proximity={0} flare={false} className="rounded-2xl" style={{ "--spotlight-card-surface": "var(--color-tile)", "--spotlight-card-shadow": "none" } as React.CSSProperties}>
-        <ProjectVisual project={project} priority={priority} />
-      </SpotlightCard>
+      <div className="relative">
+        <SpotlightCard theme="light" spotlightColor="#2f5cf2" intensity={0.3} spotlightSize={220} borderGlow={0.5} proximity={0} flare={false} className="rounded-2xl" style={{ "--spotlight-card-surface": "var(--color-tile)", "--spotlight-card-shadow": "none" } as React.CSSProperties}>
+          <ProjectVisual project={project} priority={priority} />
+        </SpotlightCard>
+        {/* sits above the stretched link so the whole picture stays clickable */}
+        <Link href={`/work/${project.slug}`} tabIndex={-1} aria-hidden className="absolute inset-0 z-[5] cursor-pointer rounded-2xl">
+          <CursorPill label="View project" />
+        </Link>
+      </div>
 
       <div className="mt-4 flex items-baseline justify-between gap-4">
         <Heading className="text-lg font-semibold tracking-[-0.02em]">

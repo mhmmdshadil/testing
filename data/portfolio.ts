@@ -60,14 +60,11 @@ export type Experience = {
 export const profile = {
   name: "Muhammed Shadil MP",
   shortName: "shadil",
-  label: "Hello, I'm Muhammed Shadil MP",
+  nameLines: ["Muhammed", "Shadil MP"],
   headline: ["Building for the web.", "Exploring beyond the code."],
-  intro: [
-    "I'm an Information Technology undergraduate, developer, and creative enthusiast who enjoys turning ideas into useful digital experiences.",
-    "From developing web applications and experimenting with UI/UX to contributing to tech communities, I'm always exploring what's possible with technology.",
-  ],
+  intro:
+    "B.Tech IT student at Government Engineering College Palakkad, turning ideas into useful digital experiences.",
   location: "Malappuram, Kerala, India",
-  studyLine: "B.Tech IT, Government Engineering College Palakkad",
   seoDescription:
     "Portfolio of Muhammed Shadil MP, an Information Technology undergraduate and developer at Government Engineering College Palakkad.",
   about: [

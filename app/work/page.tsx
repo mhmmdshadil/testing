@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/page-intro";
 import { ProjectCard } from "@/components/project-card";
+import { Reveal } from "@/components/reveal";
 import { collaborations, publishedProjects } from "@/data/portfolio";
 
 const intro = "A collection of things I've built, experimented with, and contributed to.";
@@ -14,7 +15,9 @@ export default function WorkPage() {
 
       <section className="wrap mt-12 grid gap-x-7 gap-y-14 md:grid-cols-2" aria-label="Projects">
         {publishedProjects.map((project, i) => (
-          <ProjectCard key={project.slug} project={project} priority={i < 2} />
+          <Reveal key={project.slug} delay={(i % 2) * 0.08}>
+            <ProjectCard project={project} priority={i < 2} />
+          </Reveal>
         ))}
       </section>
 
